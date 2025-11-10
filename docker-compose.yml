@@ -1,0 +1,20 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    environment:
+      - DATABASE_URL=sqlite:///./bbp.db
+      - ALLOWED_ORIGINS=http://localhost:5173,http://frontend
+    ports:
+      - "8000:8000"
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    environment:
+      - VITE_API_BASE=http://backend:8000
+    depends_on:
+      - backend
+    ports:
+      - "5173:80"
